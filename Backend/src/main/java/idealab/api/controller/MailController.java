@@ -35,12 +35,12 @@ public class MailController {
         return new ResponseEntity<>(response, response.getHttpStatus());
     }
 
-    @PostMapping("/info")
     /**
      * This updates the email and password associated with the application.
      * @param request
      * @return
      */
+    @PostMapping("/info")
     public GenericResponse updateEmailInfo(@RequestBody UpdateEmailInfoRequest request) {
         String email = request.getEmail();
         String pw = request.getPassword();
