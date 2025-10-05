@@ -49,7 +49,7 @@ public class PrintJobController {
 
     // TODO W.E. : add query param or boolean to model to accept mass upload (ignore 5 file max)
     @PostMapping
-    public ResponseEntity<?> printJobNew(@ModelAttribute PrintJobNewRequest model, Principal principal) {
+    public ResponseEntity<?> printJobNew(@Valid @ModelAttribute PrintJobNewRequest model, Principal principal) {
         DataResponse<BasicPrintJob> response = printJobOperations.newPrintJob(model, principal);
 
         return new ResponseEntity<>(response, response.getHttpStatus());
@@ -109,7 +109,7 @@ public class PrintJobController {
 
     //Don't include the field in the JSON if you dont want it updated
     @PutMapping("/{print-id}")
-    public ResponseEntity<?> updatePrintJobProperties(@PathVariable("print-id") Integer printId, @RequestBody UpdatePrintJobPropertiesRequest request, Principal principal) {
+    public ResponseEntity<?> updatePrintJobProperties(@PathVariable("print-id") Integer printId, @RequestBody UpdatePrintJobPropertiesRequest request) {
         DataResponse<BasicPrintJob> response = printJobOperations.updatePrintJobProps(printId, request);
         return new ResponseEntity<>(response, response.getHttpStatus());
     }
